@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Independent 3 - Class 6 | Colombo Americano Cali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        h1, h2, h3, h4, h5, .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Chatbot Styles */
+        .chat-bubble-bot { background-color: #f1f5f9; color: #1e293b; border-bottom-left-radius: 0; }
+        .chat-bubble-user { background-color: #4f46e5; color: white; border-bottom-right-radius: 0; margin-left: auto; }
+        .typing-indicator span { display: inline-block; width: 6px; height: 6px; background-color: #94a3b8; border-radius: 50%; margin: 0 2px; animation: typing 1.4s infinite ease-in-out both; }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* Flip Cards */
+        .flip-card { perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; border-radius: 1rem; }
+        .flip-card-front { background-color: #f8fafc; border: 2px solid #e2e8f0; }
+        .flip-card-back { background-color: #4f46e5; color: white; transform: rotateY(180deg); }
+        
+        .matched { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; pointer-events: none; transform: scale(0.95); opacity: 0.8; }
+        .selected-item { border: 3px solid #4f46e5 !important; background-color: #e0e7ff !important; transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-br from-indigo-900 via-slate-800 to-indigo-950 text-white shadow-xl relative overflow-hidden border-b-4 border-emerald-400">
+        <div class="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <div>
+                    <h2 class="text-emerald-400 text-lg md:text-xl font-black uppercase tracking-widest flex items-center gap-2 mb-1">
+                        <span class="text-2xl">🏛️</span> Colombo Americano Cali
+                    </h2>
+                    <h1 class="text-4xl md:text-5xl font-poppins font-extrabold mt-1 tracking-tight drop-shadow-md">Independent 3 <span class="text-indigo-400 font-light">|</span> Class 6</h1>
+                </div>
+                <div class="text-left md:text-right mt-4 md:mt-0 bg-white/10 p-4 rounded-xl backdrop-blur-md border border-white/20 shadow-lg">
+                    <span class="bg-emerald-400 text-emerald-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Low B2</span>
+                    <p class="text-sm mt-2 text-indigo-100 font-medium flex items-center gap-2">
+                        <span class="text-lg">📊</span> Unit 1: Lesson 2 (Finish) & Lesson 3
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-800/60 backdrop-blur-sm rounded-xl p-5 shadow-inner border border-slate-600/50">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2 text-indigo-50"><span>🎯</span> Today's Communicative Objectives:</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-medium text-indigo-100">
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">📝</span> Complete and finalize a formal business report.</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">🎧</span> Listen to and comprehend a complex business meeting.</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">🪙</span> Understand and explain basic cryptocurrency concepts.</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">🕵️‍♂️</span> Analyze investment dilemmas and offer advice.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto space-x-2 py-3 scrollbar-hide">
+                <button onclick="openTab('warmup')" class="tab-btn active px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-indigo-600 text-white transition-all shadow-md hover:bg-indigo-700">1. Warm-up ⭐️</button>
+                <button onclick="openTab('writing')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">2. Final Polish 📝</button>
+                <button onclick="openTab('listening')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">3. Listening Bot 🎧</button>
+                <button onclick="openTab('crypto-intro')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">4. Crypto Intro 🚀</button>
+                <button onclick="openTab('crypto-vocab')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">5. Blockchain ⛓️</button>
+                <button onclick="openTab('dilemmas')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">6. Dilemmas 🕵️‍♂️</button>
+                <button onclick="openTab('wrapup')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">7. Wrap-up 🏁</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+
+        <section id="warmup" class="tab-content active">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+                <h2 class="text-3xl font-poppins font-extrabold text-indigo-700 mb-2">The 1-Star Review Game ⭐️</h2>
+                <p class="text-lg text-slate-600 mb-8">Welcome back! We've been talking about reports and evaluating businesses. Let's look at some real (and ridiculous) customer reports. Can you guess what type of business these people are complaining about?</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Card 1 -->
+                    <div class="flip-card h-64" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-50">
+                                <div class="flex text-amber-400 text-xl mb-2">★☆☆☆☆</div>
+                                <p class="text-slate-700 font-medium italic">"I came here to look at the animals and they were all dead and in the freezer. Very disappointed. My kids cried."</p>
+                                <p class="text-xs text-slate-400 mt-auto uppercase tracking-widest font-bold">Click to reveal</p>
+                            </div>
+                            <div class="flip-card-back flex-col bg-indigo-600">
+                                <span class="text-6xl mb-4">🛒</span>
+                                <span class="font-bold text-2xl">A Supermarket</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="flip-card h-64" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-50">
+                                <div class="flex text-amber-400 text-xl mb-2">★☆☆☆☆</div>
+                                <p class="text-slate-700 font-medium italic">"They put a giant needle in my arm, stole my blood, and then just gave me a tiny cookie and some juice. What a scam."</p>
+                                <p class="text-xs text-slate-400 mt-auto uppercase tracking-widest font-bold">Click to reveal</p>
+                            </div>
+                            <div class="flip-card-back flex-col bg-indigo-600">
+                                <span class="text-6xl mb-4">🩸</span>
+                                <span class="font-bold text-2xl">A Blood Donation Center</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="flip-card h-64" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-50">
+                                <div class="flex text-amber-400 text-xl mb-2">★☆☆☆☆</div>
+                                <p class="text-slate-700 font-medium italic">"The mountain was too tall. There were no escalators, and the weather was terrible outside. Do not recommend."</p>
+                                <p class="text-xs text-slate-400 mt-auto uppercase tracking-widest font-bold">Click to reveal</p>
+                            </div>
+                            <div class="flip-card-back flex-col bg-indigo-600">
+                                <span class="text-6xl mb-4">⛰️</span>
+                                <span class="font-bold text-2xl">A National Park</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 text-center">
+                    <p class="font-bold text-indigo-900 mb-2">Discuss with your partner:</p>
+                    <p class="text-slate-700">Have you ever left a 1-star review for a business? What did they do wrong?</p>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Funny reviews aside, it's time to finish writing our formal, professional business reports from last class!" 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('writing')">Go to Writing</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="writing" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-6">The Final Polish 📝</h2>
+                
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Instructions -->
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Your Mission</h3>
+                        <p class="text-slate-600 mb-6">You have 15 minutes to finish writing your comparative report. Remember, you are acting as a consultant comparing a <strong>Local</strong> brand and a <strong>Global</strong> brand.</p>
+                        
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4 shadow-inner">
+                            <h4 class="font-bold text-indigo-900 border-b pb-2">Report Checklist:</h4>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-indigo-500 font-black">1. Intro:</span> State the purpose of the report (<em>"The aim of this report is..."</em>).</li>
+                                <li class="flex items-start gap-2"><span class="text-indigo-500 font-black">2. Global:</span> Describe the large brand. Include reasons for their success (<em>"...due to..."</em>) and a negative point (<em>"However..."</em>).</li>
+                                <li class="flex items-start gap-2"><span class="text-indigo-500 font-black">3. Local:</span> Describe the local competitor (<em>"On the other hand..."</em>). Why do people go there?</li>
+                                <li class="flex items-start gap-2"><span class="text-indigo-500 font-black">4. Conclusion:</span> Summarize and give your professional opinion (<em>"In my opinion, the government should..."</em>).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Timer Widget -->
+                    <div class="lg:w-1/3 flex flex-col items-center justify-center bg-slate-900 rounded-2xl p-8 shadow-xl relative overflow-hidden">
+                        <!-- BG Decoration -->
+                        <div class="absolute -right-8 -bottom-8 text-9xl opacity-5">⏳</div>
+                        
+                        <h4 class="text-amber-400 font-bold uppercase tracking-widest mb-4">Focus Timer</h4>
+                        <div class="bg-slate-800 p-6 rounded-full border-4 border-indigo-500 shadow-[0_0_20px_rgba(79,70,229,0.4)] mb-6 flex items-center justify-center w-48 h-48">
+                            <span id="countdown-display" class="text-5xl font-mono font-black text-white">15:00</span>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button onclick="startTimer()" id="timer-start" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded-full transition">Start</button>
+                            <button onclick="resetTimer()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-6 rounded-full transition">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-indigo-50 rounded-lg text-indigo-800 font-medium border border-indigo-100">
+                    "Reports finished? Perfect. Now let's test your listening skills by analyzing a real business meeting." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('listening')">Go to Listening Bot</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="listening" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-poppins font-bold text-indigo-700">Listening Challenge 🎧</h2>
+                    <a href="https://eslvideo.com/quiz.php?id=63632" target="_blank" class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-2 rounded-full border border-amber-300 hover:bg-amber-200 transition flex items-center gap-2">
+                        <span>📺</span> Open Video
+                    </a>
+                </div>
+
+                <p class="text-slate-600 mb-6">Your teacher will play the video of a business meeting at "Courts Power Group". Listen carefully, then interact with Chatty the AI below to check your answers!</p>
+
+                <!-- Chat UI -->
+                <div class="max-w-2xl mx-auto bg-slate-50 border border-slate-300 rounded-2xl overflow-hidden shadow-md flex flex-col h-[500px]">
+                    <!-- Chat Header -->
+                    <div class="bg-indigo-600 p-4 text-white flex items-center gap-3 shadow-sm z-10">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl">🤖</div>
+                        <div>
+                            <h3 class="font-bold leading-tight">Chatty</h3>
+                            <p class="text-xs text-indigo-200">ESL Quiz Bot • Online</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Messages Area -->
+                    <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-100 custom-scrollbar flex flex-col">
+                        <!-- Initial Message -->
+                        <div class="flex items-start gap-2">
+                            <div class="w-8 h-8 bg-indigo-200 rounded-full flex items-center justify-center text-sm shrink-0">🤖</div>
+                            <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-slate-700 text-sm max-w-[80%]">
+                                Hi there! Did you watch the meeting about the sales figures? Let's check your answers. Click "Start Quiz" when you are ready!
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input Area (Buttons) -->
+                    <div class="bg-white p-4 border-t border-slate-200" id="chat-input-area">
+                        <button onclick="startChatQuiz()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition shadow-sm">Start Quiz 🚀</button>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Great job analyzing that business meeting! Now, we are going to transition to a completely new and modern type of business..." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('crypto-intro')">Go to Next Lesson</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="crypto-intro" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-2">Welcome to Lesson 3 🚀</h2>
+                <p class="text-lg text-slate-600 mb-8">We are moving from traditional business into the digital future: <strong>Cryptocurrency</strong>. But first, let's play a game.</p>
+
+                <div class="bg-slate-900 text-white rounded-2xl p-8 mb-8 shadow-xl text-center relative overflow-hidden">
+                    <!-- Tech background -->
+                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#4f46e5 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    
+                    <h3 class="text-3xl font-black text-emerald-400 mb-2 relative z-10">Crypto or Fiction?</h3>
+                    <p class="text-slate-300 mb-8 relative z-10">Look at the names of these digital currencies. Which ones are real, and which ones did we invent?</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10 mb-8">
+                        <!-- Card 1 -->
+                        <div class="bg-slate-800 p-6 rounded-xl border-2 border-slate-700 hover:border-indigo-500 transition cursor-pointer group" onclick="this.querySelector('.reveal-text').classList.toggle('hidden')">
+                            <span class="text-4xl block mb-2">🐶</span>
+                            <h4 class="font-bold text-lg mb-2">Dogecoin</h4>
+                            <p class="text-xs text-slate-400 mb-4">(A coin based on a meme of a dog)</p>
+                            <div class="reveal-text hidden mt-2 bg-emerald-500 text-white font-bold py-1 rounded">REAL!</div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-slate-800 p-6 rounded-xl border-2 border-slate-700 hover:border-indigo-500 transition cursor-pointer group" onclick="this.querySelector('.reveal-text').classList.toggle('hidden')">
+                            <span class="text-4xl block mb-2">🧄</span>
+                            <h4 class="font-bold text-lg mb-2">Garlicoin</h4>
+                            <p class="text-xs text-slate-400 mb-4">(A coin dedicated to garlic bread)</p>
+                            <div class="reveal-text hidden mt-2 bg-emerald-500 text-white font-bold py-1 rounded">REAL!</div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-slate-800 p-6 rounded-xl border-2 border-slate-700 hover:border-indigo-500 transition cursor-pointer group" onclick="this.querySelector('.reveal-text').classList.toggle('hidden')">
+                            <span class="text-4xl block mb-2">🦷</span>
+                            <h4 class="font-bold text-lg mb-2">Dentacoin</h4>
+                            <p class="text-xs text-slate-400 mb-4">(A coin specifically for dentists)</p>
+                            <div class="reveal-text hidden mt-2 bg-emerald-500 text-white font-bold py-1 rounded">REAL!</div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="bg-slate-800 p-6 rounded-xl border-2 border-slate-700 hover:border-indigo-500 transition cursor-pointer group" onclick="this.querySelector('.reveal-text').classList.toggle('hidden')">
+                            <span class="text-4xl block mb-2">🍅</span>
+                            <h4 class="font-bold text-lg mb-2">TomatoCoin</h4>
+                            <p class="text-xs text-slate-400 mb-4">(A coin backed by real tomatoes)</p>
+                            <div class="reveal-text hidden mt-2 bg-emerald-500 text-white font-bold py-1 rounded">REAL!</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-indigo-600/30 border border-indigo-400 p-4 rounded-lg relative z-10 text-sm text-indigo-100">
+                        <strong>The Plot Twist:</strong> They are actually <em>ALL REAL</em>. The world of digital money is crazy, innovative, and sometimes ridiculous. Let's learn the vocabulary to understand it!
+                    </div>
+                </div>
+
+                <!-- NEW CONTENT: Crypto Facts -->
+                <div class="mb-8 bg-indigo-50 p-6 rounded-xl border border-indigo-100 shadow-sm">
+                    <h3 class="text-xl font-bold text-indigo-900 mb-4 flex items-center gap-2"><span class="text-2xl">🤯</span> Mind-Blowing Crypto Facts</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white p-4 rounded-lg shadow border-l-4 border-amber-400">
+                            <span class="text-3xl block mb-2">🍕</span>
+                            <h4 class="font-bold text-slate-800 mb-1">The Most Expensive Pizza</h4>
+                            <p class="text-sm text-slate-600">In 2010, a man bought two Papa John's pizzas for 10,000 Bitcoins. At the time, they were worth $41. Today, those 10,000 Bitcoins are worth hundreds of millions of dollars!</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow border-l-4 border-red-400">
+                            <span class="text-3xl block mb-2">🗑️</span>
+                            <h4 class="font-bold text-slate-800 mb-1">Lost Forever</h4>
+                            <p class="text-sm text-slate-600">It is estimated that around 20% of all Bitcoin is permanently lost. This is mostly because people threw away old hard drives or completely forgot their digital passwords!</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded border border-indigo-200">
+                        <p class="font-bold text-indigo-800 mb-2">Discuss with your partner:</p>
+                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+                            <li>How would you feel if you were the guy who bought those pizzas?</li>
+                            <li>Does the fact that you can "lose" your money forever make you nervous about using digital currency instead of traditional banks?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-indigo-50 rounded-lg text-indigo-800 font-medium border border-indigo-100">
+                    "So how does this digital money actually work? Let's dive into the technology." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('crypto-vocab')">Go to Blockchain</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="crypto-vocab" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-6">Into the Blockchain ⛓️</h2>
+                
+                <!-- Simple Explanation -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-10">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">What is a Blockchain? (Explained Simply)</h3>
+                    <p class="text-slate-600 mb-4">Imagine a notebook where you write down every time someone buys or sells something. Now imagine that <em>millions of people</em> all have an exact copy of this notebook. If you try to cheat and erase a line in your notebook, everyone else will check their notebooks, see you are lying, and reject it.</p>
+                    <p class="text-slate-600">That notebook is the <strong>Blockchain</strong>. It is a public, unchangeable digital record. Because everyone has a copy, no single bank or government controls it.</p>
+                </div>
+
+                <!-- Vocabulary Match -->
+                <h3 class="text-xl font-bold text-slate-800 mb-4">Essential Crypto Vocabulary</h3>
+                <p class="text-slate-600 mb-6">Click a term on the left, then click the correct definition on the right.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8" id="crypto-vocab-game">
+                    <!-- Left: Words -->
+                    <div class="space-y-3" id="cv-words">
+                        <button onclick="selectCryptoVocab(this, 'c1', 'w')" class="w-full text-left bg-white text-indigo-900 p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-indigo-300 transition font-bold text-lg">1. Cryptocurrency</button>
+                        <button onclick="selectCryptoVocab(this, 'c2', 'w')" class="w-full text-left bg-white text-indigo-900 p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-indigo-300 transition font-bold text-lg">2. Decentralized</button>
+                        <button onclick="selectCryptoVocab(this, 'c3', 'w')" class="w-full text-left bg-white text-indigo-900 p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-indigo-300 transition font-bold text-lg">3. Volatile</button>
+                        <button onclick="selectCryptoVocab(this, 'c4', 'w')" class="w-full text-left bg-white text-indigo-900 p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-indigo-300 transition font-bold text-lg">4. Digital Wallet</button>
+                        <button onclick="selectCryptoVocab(this, 'c5', 'w')" class="w-full text-left bg-white text-indigo-900 p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-indigo-300 transition font-bold text-lg">5. Mining</button>
+                        <button onclick="selectCryptoVocab(this, 'c6', 'w')" class="w-full text-left bg-white text-indigo-900 p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-indigo-300 transition font-bold text-lg">6. Diversify</button>
+                    </div>
+                    <!-- Right: Defs -->
+                    <div class="space-y-3" id="cv-defs">
+                        <!-- Shuffled via JS -->
+                        <button onclick="selectCryptoVocab(this, 'c6', 'd')" class="w-full text-left bg-slate-800 text-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-slate-500 transition text-sm">🧺 To spread your money across different types of investments to reduce risk.</button>
+                        <button onclick="selectCryptoVocab(this, 'c5', 'd')" class="w-full text-left bg-slate-800 text-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-slate-500 transition text-sm">⛏️ The process where computers solve complex math problems to verify transactions and create new coins.</button>
+                        <button onclick="selectCryptoVocab(this, 'c2', 'd')" class="w-full text-left bg-slate-800 text-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-slate-500 transition text-sm">🚫🏦 Meaning no single central authority (like a bank or government) controls it.</button>
+                        <button onclick="selectCryptoVocab(this, 'c4', 'd')" class="w-full text-left bg-slate-800 text-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-slate-500 transition text-sm">📱 A software program where you securely store your passwords and digital money.</button>
+                        <button onclick="selectCryptoVocab(this, 'c1', 'd')" class="w-full text-left bg-slate-800 text-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-slate-500 transition text-sm">🪙 Digital money that uses cryptography (complex code) for security.</button>
+                        <button onclick="selectCryptoVocab(this, 'c3', 'd')" class="w-full text-left bg-slate-800 text-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-slate-500 transition text-sm">📈📉 Likely to change rapidly and unpredictably, especially for the worse (referring to price).</button>
+                    </div>
+                </div>
+                <div id="cv-feedback" class="text-center font-bold text-emerald-500 h-6 text-lg"></div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Now that you know the lingo, let's put you in some real-world situations where you have to give advice." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('dilemmas')">Go to Dilemmas</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="dilemmas" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-2">The Crypto Dilemmas 🕵️‍♂️</h2>
+                <p class="text-lg text-slate-600 mb-8">Work with your group. Read the situations below and use your new vocabulary (and modals of advice like <em>should, could, might</em>) to help these people.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Situation 1 -->
+                    <div class="bg-amber-50 p-6 rounded-xl border border-amber-200 shadow-sm flex flex-col relative group">
+                        <button onclick="this.parentElement.querySelector('.secret-answer').classList.toggle('hidden')" class="absolute top-4 right-4 opacity-10 hover:opacity-100 transition text-lg" title="Secret Answer Key">🔑</button>
+                        <span class="text-4xl mb-3">👵</span>
+                        <h3 class="font-bold text-amber-900 text-lg mb-2">Situation 1: Grandma's Savings</h3>
+                        <p class="text-sm text-slate-700 mb-4 flex-grow">Your grandmother heard about Bitcoin on the news. She wants to take all her retirement money out of the bank and buy Bitcoin because she heard it goes up fast.</p>
+                        <div class="bg-white p-3 rounded text-sm text-slate-600 border border-amber-100 italic mb-3">
+                            <strong>Discuss:</strong> What do you explain to her about the word <em>volatile</em>? What should she do?
+                        </div>
+                        <div class="secret-answer hidden bg-green-100 border border-green-300 text-green-800 text-xs p-3 rounded-lg shadow-inner">
+                            <strong>Expert Advice:</strong> Explain that "volatile" means the price drops just as fast as it goes up. She <em>should not</em> invest retirement money. Rule #1: Never invest money you can't afford to lose.
+                        </div>
+                    </div>
+                    
+                    <!-- Situation 2 -->
+                    <div class="bg-red-50 p-6 rounded-xl border border-red-200 shadow-sm flex flex-col relative group">
+                        <button onclick="this.parentElement.querySelector('.secret-answer').classList.toggle('hidden')" class="absolute top-4 right-4 opacity-10 hover:opacity-100 transition text-lg" title="Secret Answer Key">🔑</button>
+                        <span class="text-4xl mb-3">🤦‍♂️</span>
+                        <h3 class="font-bold text-red-900 text-lg mb-2">Situation 2: The Lost Keys</h3>
+                        <p class="text-sm text-slate-700 mb-4 flex-grow">Your friend lost the special password to his <em>digital wallet</em> which holds $10,000 worth of crypto. He wants to call customer service to reset his password.</p>
+                        <div class="bg-white p-3 rounded text-sm text-slate-600 border border-red-100 italic mb-3">
+                            <strong>Discuss:</strong> What do you have to explain to him about <em>decentralized</em> networks? Is his money gone forever?
+                        </div>
+                        <div class="secret-answer hidden bg-green-100 border border-green-300 text-green-800 text-xs p-3 rounded-lg shadow-inner">
+                            <strong>Expert Advice:</strong> Explain that "decentralized" means there is no central bank, CEO, or customer service. He controls it 100%. If the password is lost, the money is gone forever.
+                        </div>
+                    </div>
+
+                    <!-- Situation 3 -->
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200 shadow-sm flex flex-col relative group">
+                        <button onclick="this.parentElement.querySelector('.secret-answer').classList.toggle('hidden')" class="absolute top-4 right-4 opacity-10 hover:opacity-100 transition text-lg" title="Secret Answer Key">🔑</button>
+                        <span class="text-4xl mb-3">💸</span>
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Situation 3: The Investment</h3>
+                        <p class="text-sm text-slate-700 mb-4 flex-grow">You have $500 to invest. You can choose a traditional bank account (guaranteed 3% interest per year), or a new meme-coin that could double in a day... or crash to zero.</p>
+                        <div class="bg-white p-3 rounded text-sm text-slate-600 border border-blue-100 italic mb-3">
+                            <strong>Discuss:</strong> Which do you choose and why? What is your risk tolerance?
+                        </div>
+                        <div class="secret-answer hidden bg-green-100 border border-green-300 text-green-800 text-xs p-3 rounded-lg shadow-inner">
+                            <strong>Expert Advice:</strong> There's no wrong answer, but it's about Risk Tolerance. A safe approach is to <em>diversify</em>: put $450 in the safe bank, and "gamble" $50 on the volatile meme-coin.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Great advice! Crypto is complicated, but you are grasping the basics perfectly." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('wrapup')">Go to Wrap-up</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="wrapup" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 text-center max-w-2xl mx-auto">
+                <span class="text-6xl block mb-4">🏆</span>
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-4">Class Complete!</h2>
+                <p class="text-lg text-slate-600 mb-8">Great job today! You finished writing formal reports, tackled a complex business listening task, and entered the futuristic world of Cryptocurrency.</p>
+                
+                <div class="bg-indigo-50 border-t-4 border-indigo-500 rounded-b-lg p-6 text-left shadow-sm">
+                    <h3 class="font-bold text-indigo-900 text-lg mb-3">Exit Ticket 🎟️</h3>
+                    <p class="text-slate-700 mb-4">Before you disconnect, send a message in the chat answering this question:</p>
+                    <div class="bg-white p-4 rounded border border-indigo-100 text-center shadow-inner">
+                        <p class="font-bold text-indigo-800">"If you had to invent your own Cryptocurrency, what would you name it and what would its symbol be?"</p>
+                        <p class="text-sm text-slate-500 mt-2">Example: <em>"I would create CoffeeCoin (☕), and you could only use it to buy lattes."</em></p>
+                    </div>
+                </div>
+                
+                <p class="mt-8 text-slate-500 font-medium">See you next class! 👋</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm mt-auto border-t border-slate-800">
+        <p>Colombo Americano Cali • Independent 3 • Class 6</p>
+    </footer>
+
+    <script>
+        // --- Navigation ---
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'hover:bg-indigo-700');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-indigo-50', 'hover:text-indigo-700');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-indigo-50', 'hover:text-indigo-700');
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'hover:bg-indigo-700');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Writing Timer ---
+        let timerInterval;
+        let totalSeconds = 15 * 60; // 15 mins
+        let isTimerRunning = false;
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60);
+            const sec = totalSeconds % 60;
+            document.getElementById('countdown-display').innerText = 
+                `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            if (isTimerRunning) return;
+            isTimerRunning = true;
+            document.getElementById('timer-start').innerText = "Pause";
+            document.getElementById('timer-start').onclick = pauseTimer;
+            
+            timerInterval = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    document.getElementById('countdown-display').classList.add('text-red-500', 'animate-pulse');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            document.getElementById('timer-start').innerText = "Resume";
+            document.getElementById('timer-start').onclick = startTimer;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            totalSeconds = 15 * 60;
+            updateTimerDisplay();
+            document.getElementById('timer-start').innerText = "Start";
+            document.getElementById('timer-start').onclick = startTimer;
+            document.getElementById('countdown-display').classList.remove('text-red-500', 'animate-pulse');
+        }
+
+        // --- Listening Chatbot ---
+        const chatQuestions = [
+            { q: "1. What is the name of the energy company?", opts: ["Power Group", "Energy Solutions", "Courts Power Group"], a: 2 },
+            { q: "2. Who is the managing director?", opts: ["Anna", "David", "Marcus"], a: 2 },
+            { q: "3. What is the main topic of the meeting?", opts: ["New product launch", "Sales figures", "Customer service"], a: 1 },
+            { q: "4. Who is the finance director?", opts: ["Anna", "Meer", "David"], a: 1 },
+            { q: "5. What does Meer suggest to address the sales issue?", opts: ["Increase marketing", "Start cost-saving measures", "Hire more staff"], a: 1 },
+            { q: "6. What does David say about their products?", opts: ["They are too expensive.", "They are competitive.", "They are outdated."], a: 1 },
+            { q: "7. What is Anna's suggestion to improve sales?", opts: ["Review customer account procedures", "Change the product line", "Increase prices"], a: 0 },
+            { q: "8. What does Anna mention about customer cancellations?", opts: ["They are increasing.", "They are decreasing.", "They are stable."], a: 0 },
+            { q: "9. What does David suggest to understand customer opinions?", opts: ["Conduct a customer survey", "Hire more sales staff", "Reduce prices"], a: 0 },
+            { q: "10. Who will look for a market research company?", opts: ["Anna", "Marcus", "David"], a: 2 }
+        ];
+
+        let currentChatQ = 0;
+        let chatScore = 0;
+        const chatContainer = document.getElementById('chat-messages');
+        const inputArea = document.getElementById('chat-input-area');
+
+        function appendBotMessage(text, isTyping = false) {
+            const id = 'msg-' + Date.now();
+            const msgHtml = `
+                <div class="flex items-start gap-2 animate-[fadeIn_0.3s_ease-out]">
+                    <div class="w-8 h-8 bg-indigo-200 rounded-full flex items-center justify-center text-sm shrink-0">🤖</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-slate-700 text-sm max-w-[80%]" id="${id}">
+                        ${isTyping ? '<div class="typing-indicator"><span></span><span></span><span></span></div>' : text}
+                    </div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', msgHtml);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return id;
+        }
+
+        function appendUserMessage(text) {
+            const msgHtml = `
+                <div class="flex items-end gap-2 animate-[fadeIn_0.3s_ease-out] justify-end">
+                    <div class="chat-bubble-user p-3 rounded-2xl shadow-sm text-sm max-w-[80%]">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', msgHtml);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function startChatQuiz() {
+            inputArea.innerHTML = '';
+            currentChatQ = 0;
+            chatScore = 0;
+            askChatQuestion();
+        }
+
+        function askChatQuestion() {
+            if (currentChatQ >= chatQuestions.length) {
+                endChatQuiz();
+                return;
+            }
+
+            const qData = chatQuestions[currentChatQ];
+            const msgId = appendBotMessage("", true);
+            
+            setTimeout(() => {
+                document.getElementById(msgId).innerHTML = qData.q;
+                
+                // Show options
+                let optsHtml = '<div class="grid grid-cols-1 gap-2">';
+                qData.opts.forEach((opt, idx) => {
+                    optsHtml += `<button onclick="handleChatAnswer(${idx}, '${opt.replace(/'/g, "\\'")}')" class="bg-white border border-indigo-200 text-indigo-700 font-medium py-2 px-4 rounded-xl hover:bg-indigo-50 hover:border-indigo-400 transition text-sm text-left shadow-sm">${opt}</button>`;
+                });
+                optsHtml += '</div>';
+                inputArea.innerHTML = optsHtml;
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 800);
+        }
+
+        function handleChatAnswer(idx, text) {
+            inputArea.innerHTML = ''; // Clear options
+            appendUserMessage(text);
+            
+            const isCorrect = idx === chatQuestions[currentChatQ].a;
+            if (isCorrect) chatScore++;
+
+            const feedbackId = appendBotMessage("", true);
+            
+            setTimeout(() => {
+                let feedbackText = isCorrect ? "✅ Correct!" : `❌ Not quite. The correct answer was: <strong>${chatQuestions[currentChatQ].opts[chatQuestions[currentChatQ].a]}</strong>`;
+                document.getElementById(feedbackId).innerHTML = feedbackText;
+                
+                currentChatQ++;
+                setTimeout(askChatQuestion, 1000);
+            }, 600);
+        }
+
+        function endChatQuiz() {
+            const msgId = appendBotMessage("", true);
+            setTimeout(() => {
+                document.getElementById(msgId).innerHTML = `Quiz Complete! 🎉 You scored <strong>${chatScore} out of 10</strong>.`;
+                inputArea.innerHTML = `<button onclick="startChatQuiz()" class="w-full bg-slate-200 text-slate-700 font-bold py-3 rounded-xl hover:bg-slate-300 transition shadow-sm">Try Again 🔄</button>`;
+            }, 800);
+        }
+
+        // --- Crypto Vocab Game ---
+        let cvSelectedW = null;
+        let cvSelectedD = null;
+        let cvMatches = 0;
+
+        function selectCryptoVocab(btn, id, type) {
+    if (btn.classList.contains('matched')) return;
+
+    if (type === 'w') {
+        if (cvSelectedW) cvSelectedW.btn.classList.remove('selected-item');
+        cvSelectedW = { btn, id };
+        btn.classList.add('selected-item');
+    } else {
+        if (cvSelectedD) cvSelectedD.btn.classList.remove('selected-item');
+        cvSelectedD = { btn, id };
+        btn.classList.add('selected-item');
+    }
+
+    if (cvSelectedW && cvSelectedD) {
+        const feedback = document.getElementById('cv-feedback');
+        if (cvSelectedW.id === cvSelectedD.id) {
+            cvSelectedW.btn.classList.add('matched');
+            cvSelectedD.btn.classList.add('matched');
+            cvSelectedW.btn.classList.remove('selected-item');
+            cvSelectedD.btn.classList.remove('selected-item');
+            feedback.innerText = "Match! ✅";
+            cvMatches++;
+            if(cvMatches === 6) feedback.innerText = "All matched! You are a crypto expert! 🚀";
+        } else {
+            feedback.innerText = "Try again! ❌";
+            cvSelectedW.btn.classList.remove('selected-item');
+            cvSelectedD.btn.classList.remove('selected-item');
+        }
+        // Reset selections and clear feedback after a moment
+        cvSelectedW = null;
+        cvSelectedD = null;
+        setTimeout(() => { if(cvMatches < 6) feedback.innerText = ""; }, 1200);
+    }
+}
+
+        // Init
+        window.onload = () => {
+            // Shuffle defs for vocab game
+            const defsContainer = document.getElementById('cv-defs');
+            for (let i = defsContainer.children.length; i >= 0; i--) {
+                defsContainer.appendChild(defsContainer.children[Math.random() * i | 0]);
+            }
+        }
+    </script>
+</body>
+</html>
